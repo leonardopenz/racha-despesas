@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: racha-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: racha_despesas
+      MYSQL_USER: racha
+      MYSQL_PASSWORD: racha_dev
+      MYSQL_ROOT_PASSWORD: root_dev
+    ports:
+      - "3307:3306"
+    volumes:
+      - racha_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  racha_mysql_data: {}
