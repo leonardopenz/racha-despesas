@@ -13,12 +13,14 @@ export default defineConfig({
     },
   },
   server: {
+    port: 5174,
+    strictPort: true,
     proxy: {
-      '/api': 'http://localhost:8000',
-      '/sanctum': 'http://localhost:8000',
-      '/login': 'http://localhost:8000',
-      '/logout': 'http://localhost:8000',
-      '/register': 'http://localhost:8000',
+      '/api': 'http://localhost:8001',
+      '/sanctum': 'http://localhost:8001',
+      '/login': 'http://localhost:8001',
+      '/logout': 'http://localhost:8001',
+      '/register': 'http://localhost:8001',
     },
   },
 })
