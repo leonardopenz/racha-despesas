@@ -49,7 +49,7 @@ está em [../negocio/regras-rateio.md](../negocio/regras-rateio.md).
 
 - MySQL no Docker, porta `3307` na máquina. O banco e o usuário são
   criados pelo container na primeira subida, isolados de outros projetos.
-- Backend em `http://localhost:8000` e frontend em `http://localhost:5173`
+- Backend em `http://localhost:8001` e frontend em `http://localhost:5174`
   no padrão documentado. O proxy do Vite encaminha `/api` para o backend,
   então a SPA chama a API na mesma origem.
 - Testes do backend rodam contra um banco MySQL separado,
