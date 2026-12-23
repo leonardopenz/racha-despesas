@@ -4,7 +4,7 @@ O Racha Despesas divide as despesas de um evento entre as pessoas que
 participaram: uma noite de hambúrguer, um churrasco, uma viagem. Em vez de
 cada um fazer conta de cabeça no fim, o sistema registra quem pagou o quê,
 quem divide cada despesa e, no fechamento, quem paga quanto para quem —
-com o menor número de transferências possível.
+em poucas transferências.
 
 ## Conceitos
 
