@@ -7,16 +7,8 @@ use InvalidArgumentException;
 /**
  * Rateia o valor de uma despesa entre participantes, em centavos inteiros.
  *
- * Dinheiro nunca é float neste projeto: R$ 100,00 entre 3 pessoas não pode
- * virar três partes de R$ 33,33 somando R$ 99,99. Aqui a parte base é a
- * divisão inteira e o resto (sempre menor que o número de participantes)
- * é distribuído de 1 centavo para os primeiros da lista, na ordem recebida.
- * É determinístico: mesma entrada, mesmo resultado, sempre — e a soma das
- * partes fecha exatamente com o total.
- *
- * Serviço puro de domínio: não conhece HTTP, banco nem Eloquent. Recebe
- * valores simples e devolve valores simples, o que o torna testável
- * isoladamente.
+ * Serviço puro de domínio: não conhece HTTP, banco nem Eloquent.
+ * A regra completa, com exemplos, está em docs/negocio/regras-rateio.md.
  */
 class RateadorDeDespesa
 {
