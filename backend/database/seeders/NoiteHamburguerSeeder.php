@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Dominio\RateadorDeDespesa;
 use App\Models\Despesa;
 use App\Models\Evento;
 use App\Models\GrupoPagamento;
@@ -99,17 +100,11 @@ class NoiteHamburguerSeeder extends Seeder
             'valor_centavos' => $valorCentavos,
         ]);
 
-        $parteBase = intdiv($valorCentavos, $participantes->count());
-        $resto = $valorCentavos % $participantes->count();
+        $rateador = new RateadorDeDespesa;
+        $partes = $rateador->ratear($valorCentavos, $participantes->pluck('id')->all());
 
-        $divisao = $participantes->values()->mapWithKeys(
-            fn (Participante $participante, int $indice) => [
-                $participante->id => [
-                    'parte_centavos' => $parteBase + ($indice < $resto ? 1 : 0),
-                ],
-            ],
+        $despesa->participantes()->attach(
+            array_map(fn (int $parte) => ['parte_centavos' => $parte], $partes),
         );
-
-        $despesa->participantes()->attach($divisao);
     }
 }
