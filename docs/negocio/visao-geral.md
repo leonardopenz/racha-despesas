@@ -50,6 +50,21 @@ grupo que tem a receber, com valor, chave Pix de destino e status
 (pendente, comprovante enviado, confirmado). Enviar o comprovante do Pix
 não confirma o pagamento sozinho; quem recebeu confirma.
 
+## Conta do organizador
+
+- A conta é criada com nome, e-mail e senha. Cada e-mail só tem uma conta,
+  e a senha precisa de pelo menos 8 caracteres, digitada duas vezes.
+- Quem cria a conta já entra. Sair encerra o acesso de verdade, não só na
+  tela.
+- Errar o e-mail ou a senha dá a mesma mensagem, para não revelar quem tem
+  conta. No cadastro, o sistema avisa quando o e-mail já está em uso.
+- Para dificultar tentativas em série, são aceitas 5 por minuto: para
+  entrar, contadas por e-mail e endereço de internet; para criar conta, por
+  endereço de internet. Passando disso, é preciso esperar.
+- Quem já entrou precisa sair para entrar com outra conta ou criar uma nova.
+- Cada evento só pode ser visto, editado e excluído pelo organizador dono
+  dele. Evento sem dono, como o de demonstração, não é de ninguém.
+
 ## Como o racha fecha
 
 Para cada participante, o saldo é o que ele pagou menos a parte dele nas

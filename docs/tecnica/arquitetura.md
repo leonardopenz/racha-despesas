@@ -49,9 +49,15 @@ está em [../negocio/regras-rateio.md](../negocio/regras-rateio.md).
 
 - MySQL no Docker, porta `3307` na máquina. O banco e o usuário são
   criados pelo container na primeira subida, isolados de outros projetos.
-- Backend em `http://localhost:8001` e frontend em `http://localhost:5174`
-  no padrão documentado. O proxy do Vite encaminha `/api` para o backend,
+- Backend em `http://localhost:8000` e frontend em `http://localhost:5173`
+  por padrão. O proxy do Vite encaminha `/api` e `/sanctum` para o backend,
   então a SPA chama a API na mesma origem.
+- Para usar outras portas, sem versionar: em `frontend/.env.local`, defina
+  `FRONTEND_PORTA` e `BACKEND_URL`; em `backend/.env`, ajuste `APP_URL` e
+  `SANCTUM_STATEFUL_DOMAINS`; e suba o backend com
+  `php artisan serve --port=<porta>`.
+- Autenticação por cookie de sessão:
+  [decisões/0003](decisoes/0003-autenticacao-por-cookie.md).
 - Testes do backend rodam contra um banco MySQL separado,
   `racha_despesas_test`, configurado em `.env.testing` local. Nunca contra
   o banco de desenvolvimento: os testes recriam as tabelas.

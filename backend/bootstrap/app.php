@@ -13,7 +13,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // SPA autenticada por cookie de sessão: docs/tecnica/decisoes/0003.
+        $middleware->statefulApi();
+
+        // A API não tem página de login: sem sessão, responde 401 em vez de redirecionar.
+        $middleware->redirectGuestsTo(fn (Request $request) => $request->is('api/*') ? null : '/');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
