@@ -14,6 +14,8 @@ Esta pasta guarda a documentação do projeto, dividida em duas partes:
   (participante, grupo de pagamento, despesa, acerto) e como o racha fecha.
 - [Regras do rateio](negocio/regras-rateio.md) — como cada despesa é dividida,
   centavo a centavo, com exemplos.
+- [Saldos e acertos](negocio/saldos-e-acertos.md) — quem paga quanto para
+  quem, a partir das despesas do evento.
 
 ## Técnica
 
