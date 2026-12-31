@@ -14,6 +14,10 @@ em poucas transferências.
 Enquanto está **aberto**, despesas podem ser lançadas e editadas. Ao
 **fechar**, as despesas congelam e o sistema gera os acertos.
 
+Título e data são obrigatórios; a descrição é opcional. A lista de eventos
+mostra primeiro o de data mais recente. Excluir um evento apaga junto os
+participantes e grupos dele, sem como recuperar.
+
 ### Participante
 
 É uma pessoa que consome e entra na divisão. Um participante pode existir
@@ -25,10 +29,16 @@ conta e login; convidados podem participar por link individual, sem login.
 É a unidade que acerta junta. Cada participante pertence a exatamente um
 grupo por evento:
 
-- **Sozinho** — grupo de 1 pessoa, acerta por si.
-- **Casal** — grupo de exatamente 2 pessoas, acerta junto.
+- **Sozinho** — grupo de 1 pessoa, acerta por si. O nome é opcional.
+- **Casal** — grupo de exatamente 2 pessoas, acerta junto, com um nome,
+  por exemplo "Casal Silva".
 - **Grupo/família** — 2 ou mais pessoas com um nome, por exemplo
   "Família Silva".
+
+O grupo é criado junto com as pessoas dele. Ao remover alguém, o grupo que
+fica vazio deixa de existir; casal ou família que fica com 1 pessoa passa
+a ser **sozinho** e perde o nome. Duas pessoas podem ter o mesmo nome no
+evento.
 
 O sistema nunca presume parentesco: duas irmãs podem acertar juntas ou
 separadas, quem cadastra decide. Cada grupo pode ter uma chave Pix para
