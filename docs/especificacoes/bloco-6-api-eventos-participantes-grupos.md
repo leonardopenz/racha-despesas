@@ -29,8 +29,9 @@ porque agrupar família é escolha explícita, nunca inferência.
   vem do corpo da requisição.
 - Listagem só dos eventos do organizador, paginada, mais recentes
   primeiro pela data do evento; na mesma data, o cadastrado por último.
-- Editar título, descrição e data. Campo não enviado mantém o valor;
-  `descricao` nula apaga a descrição, e a data não pode ser apagada.
+- Editar título, descrição e data. Campo não enviado mantém o valor,
+  inclusive o título; `descricao` nula apaga a descrição, e o título e a
+  data não podem ser apagados.
   `status` e `fechado_em` não são
   editáveis neste bloco: fechar evento entra quando houver despesas
   para fechar.

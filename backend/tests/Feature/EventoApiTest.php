@@ -182,12 +182,29 @@ class EventoApiTest extends TestCase
             ->assertJsonPath('data.descricao', null);
     }
 
+    public function test_edita_sem_enviar_o_titulo(): void
+    {
+        $evento = $this->eventoDaAna(['titulo' => 'Original', 'data_evento' => '2026-12-17']);
+        $this->actingAs($this->ana, 'web');
+
+        $this->putJson("/api/v1/eventos/{$evento->id}", ['data_evento' => '2026-12-20'])
+            ->assertOk()
+            ->assertJsonPath('data.titulo', 'Original')
+            ->assertJsonPath('data.data_evento', '2026-12-20');
+
+        $this->putJson("/api/v1/eventos/{$evento->id}", ['descricao' => 'Sem cebola'])
+            ->assertOk()
+            ->assertJsonPath('data.titulo', 'Original')
+            ->assertJsonPath('data.data_evento', '2026-12-20')
+            ->assertJsonPath('data.descricao', 'Sem cebola');
+    }
+
     public function test_edicao_nao_apaga_titulo_nem_data(): void
     {
         $evento = $this->eventoDaAna(['titulo' => 'Original']);
 
         $this->actingAs($this->ana, 'web')
-            ->putJson("/api/v1/eventos/{$evento->id}", ['data_evento' => null])
+            ->putJson("/api/v1/eventos/{$evento->id}", ['titulo' => '', 'data_evento' => null])
             ->assertUnprocessable()
             ->assertJsonValidationErrors(['titulo', 'data_evento']);
 
