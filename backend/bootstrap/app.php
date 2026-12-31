@@ -4,6 +4,8 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -23,4 +25,12 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        // Mensagens em português e sem nome de classe nem id na resposta.
+        $exceptions->render(fn (AccessDeniedHttpException $erro, Request $request) => $request->is('api/*')
+            ? response()->json(['message' => 'Você não tem acesso a este recurso.'], 403)
+            : null);
+        $exceptions->render(fn (NotFoundHttpException $erro, Request $request) => $request->is('api/*')
+            ? response()->json(['message' => 'Não encontrado.'], 404)
+            : null);
     })->create();
