@@ -24,12 +24,14 @@ porque agrupar família é escolha explícita, nunca inferência.
   organizador, mesmo sabendo o id, responde 403 pela policy do
   Bloco 5 — e evento sem dono, como o da demonstração, continua
   inacessível para qualquer um.
-- Criar evento: `titulo` obrigatório; `descricao` e `data_evento`
-  opcionais. O dono é sempre quem está logado — `usuario_id` nunca
+- Criar evento: `titulo` e `data_evento` obrigatórios; `descricao`
+  opcional. O dono é sempre quem está logado — `usuario_id` nunca
   vem do corpo da requisição.
 - Listagem só dos eventos do organizador, paginada, mais recentes
-  primeiro.
-- Editar título, descrição e data. `status` e `fechado_em` não são
+  primeiro pela data do evento; na mesma data, o cadastrado por último.
+- Editar título, descrição e data. Campo não enviado mantém o valor;
+  `descricao` nula apaga a descrição, e a data não pode ser apagada.
+  `status` e `fechado_em` não são
   editáveis neste bloco: fechar evento entra quando houver despesas
   para fechar.
 - Excluir evento exclui junto participantes e grupos dele, de forma
@@ -44,11 +46,12 @@ porque agrupar família é escolha explícita, nunca inferência.
 - Participante sempre nasce dentro de um grupo de pagamento do evento;
   não existe participante solto. A forma de acerto é escolhida no
   cadastro:
-  - **sozinho**: 1 pessoa, cria grupo de 1, sem nome de grupo.
-  - **casal**: exatamente 2 pessoas, cria o grupo dos dois.
+  - **sozinho**: 1 pessoa, cria grupo de 1; o nome do grupo é
+    opcional.
+  - **casal**: exatamente 2 pessoas, nome do grupo obrigatório.
   - **grupo/família**: nome do grupo obrigatório, 2 ou mais pessoas.
-- Casal com 1 ou 3 pessoas e grupo sem nome ou com 1 pessoa retornam
-  erro de validação claro, por campo, em português.
+- Casal com 1 ou 3 pessoas, casal sem nome e grupo sem nome ou com 1
+  pessoa retornam erro de validação claro, por campo, em português.
 - Um participante pertence a um único grupo por evento — garantido pela
   estrutura (um `grupo_pagamento_id` por participante) e provado por
   teste, não só pela tela.
@@ -60,8 +63,9 @@ porque agrupar família é escolha explícita, nunca inferência.
   `hash_token_convite` não é exposto em resposta nenhuma.
 - Remover participante: se o grupo ficar vazio, o grupo é removido
   junto; casal que perde um membro é permitido e vira grupo de 1 — o
-  tipo acompanha a realidade em vez de mentir. Mover participante de grupo e editar
-  grupo ficam fora deste bloco, para não abrir regra de reagrupamento
+  tipo acompanha a realidade em vez de mentir. Casal ou grupo/família
+  que fica com 1 pessoa vira `sozinho` e perde o nome. Mover
+  participante de grupo e editar grupo ficam fora deste bloco, para não abrir regra de reagrupamento
   antes de a tela pedir.
 
 ## Rotas da API
@@ -122,3 +126,11 @@ Nomes em português, seguindo a convenção do projeto:
    confirmação antes da exclusão.
 2. Casal que perde um membro pode virar grupo de 1 pessoa.
 3. Editar e excluir eventos entram neste bloco.
+4. A data do evento é obrigatória; a descrição é opcional.
+5. A listagem ordena pela data do evento, a mais recente primeiro.
+6. Na edição, campo não enviado mantém o valor.
+7. Com 2 ou mais pessoas, o nome do grupo é obrigatório, também para
+   casal (exemplos: "Casal Silva", "Irmãs Souza"). Com 1 pessoa é
+   opcional.
+8. Família que fica com 1 pessoa vira `sozinho`, sem nome; o casal
+   segue a mesma regra.
