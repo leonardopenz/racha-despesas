@@ -34,6 +34,8 @@ class EventoApiTest extends TestCase
             'ver' => ['GET', '/api/v1/eventos/{evento}'],
             'editar' => ['PUT', '/api/v1/eventos/{evento}'],
             'excluir' => ['DELETE', '/api/v1/eventos/{evento}'],
+            'cadastrar participante' => ['POST', '/api/v1/eventos/{evento}/participantes'],
+            'remover participante' => ['DELETE', '/api/v1/eventos/{evento}/participantes/{participante}'],
         ];
     }
 
